@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Todo</title>
+</head>
+<body>
+
+<h2>Todo List</h2>
+
+<form method="post" action="/add/">
+    {% csrf_token %}
+    <input type="text" name="title" required>
+    <input type="date" name="due_date" required>
+    <button type="submit">추가</button>
+</form>
+
+{% if today_todos %}
+    <div style="border: 2px solid red; padding: 10px; margin-bottom: 20px;">
+        <strong>📢 오늘 마감 할 일 {{ today_todos|length }}개</strong>
+        <ul>
+            {% for todo in today_todos %}
+                <li>{{ todo.title }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<ul>
+    {% for todo in todos %}
+        <li>
+            {% if todo.is_done %}
+                <input type="checkbox" checked disabled>
+            {% else %}
+                <input type="checkbox" disabled>
+                <a href="{% url 'complete_todo' todo.id %}">
+                    [완료]
+                </a>
+            {% endif %}
+
+            {{ todo.title }} - {{ todo.due_date }}
+
+            {% if todo.is_done %}
+                (완료)
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+
+
+</body>
+</html>
