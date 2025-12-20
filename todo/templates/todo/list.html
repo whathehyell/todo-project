@@ -30,19 +30,23 @@
 
 <ul>
     {% for todo in todos %}
-        <li>
-            {% if todo.is_done %}
-                <input type="checkbox" checked disabled>
-            {% else %}
-                <input type="checkbox" disabled>
+        <li class="{% if todo.is_done %}done{% endif %}">
+            <input type="checkbox" {% if todo.is_done %}checked{% endif %} disabled>
+
+            {% if not todo.is_done %}
                 <a href="{% url 'complete_todo' todo.id %}">[완료]</a>
             {% endif %}
 
-            {{ todo.title }} - {{ todo.due_date }}
+            <span class="todo-text">
+                {{ todo.title }} - {{ todo.due_date }}
+            </span>
 
-            {% if todo.is_done %}
-                (완료)
-            {% endif %}
+            <a href="{% url 'delete_todo' todo.id %}"
+                class="delete-btn"
+                title="삭제"
+                onclick="return confirm('정말 삭제할까요?');">
+            🗑
+            </a>
         </li>
     {% endfor %}
 </ul>

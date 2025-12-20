@@ -27,8 +27,16 @@ def add_todo(request):
             due_date=due_date
         )
     return redirect('/')
+
+def delete_todo(request, todo_id):
+    todo = get_object_or_404(Todo, id=todo_id)
+    todo.delete()
+    return redirect('/')
+
 def complete_todo(request, todo_id):
     todo = get_object_or_404(Todo, id=todo_id)
     todo.is_done = True
     todo.save()
     return redirect('/')
+
+
