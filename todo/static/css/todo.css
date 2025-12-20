@@ -1,0 +1,165 @@
+/* =====================
+   Base
+===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  background: #f4f6fb;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* =====================
+   Page Wrapper
+===================== */
+body > h2,
+body > form,
+body > div,
+body > ul {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =====================
+   Title
+===================== */
+h2 {
+  margin-top: 80px;
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* =====================
+   Form
+===================== */
+form {
+  display: flex;
+  gap: 10px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+form input[type="text"],
+form input[type="date"] {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+form button {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #4f46e5;
+}
+
+/* =====================
+   Today Todo Alert
+===================== */
+div[style] {
+  border: none !important;
+  background: #fff5f5;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+div[style] strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #dc2626;
+}
+
+div[style] ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+div[style] li {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+/* =====================
+   Todo List
+===================== */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 80px;
+}
+
+ul li {
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+}
+
+/* =====================
+   Checkbox
+===================== */
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: default;
+}
+
+/* =====================
+   Complete Link
+===================== */
+a {
+  color: #6366f1;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   Done Todo
+===================== */
+li:has(input[type="checkbox"]:checked) {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+li:has(input[type="checkbox"]:checked)::after {
+  content: "✔";
+  margin-left: auto;
+  color: #10b981;
+  font-weight: bold;
+}
